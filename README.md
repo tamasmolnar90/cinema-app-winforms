@@ -34,20 +34,35 @@ CREATE TABLE IF NOT EXISTS movies (
 CREATE TABLE IF NOT EXISTS cinemas (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     cinema_name VARCHAR(50) NOT NULL,
-    movie_id INTEGER NOT NULL,
-    CONSTRAINT fk_cinemas_movies FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE ON UPDATE CASCADE
+    movie_id INTEGER NOT NULL
 );
 
--- Optional sample data
+ALTER TABLE cinemas
+ADD CONSTRAINT fk_cinemas_movies
+FOREIGN KEY (movie_id)
+REFERENCES movies(id)
+ON DELETE CASCADE
+ON UPDATE CASCADE;
+
 INSERT INTO movies (title, genre, release_year) VALUES
 ('Interstellar', 'Sci-Fi', 2014),
 ('Avatar', 'Sci-Fi', 2009),
-('Matrix', 'Sci-Fi', 1999);
+('Matrix', 'Sci-Fi', 1999),
+('Jurassic Park', 'Adventure', 1993),
+('Forrest Gump', 'Drama', 1994),
+('The Lord of the Rings', 'Fantasy', 2001),
+('Alien', 'Horror', 1979),
+('Back to the Future', 'Sci-Fi', 1985);
 
 INSERT INTO cinemas (cinema_name, movie_id) VALUES
 ('AMC Theatres 25', 1),
 ('AMC Theatres 25', 2),
-('Regal Cinemas', 3);
+('Regal Cinemas', 3),
+('Regal Cinemas', 4),
+('Cinemark Theatres', 5),
+('Cinemark Theatres', 6),
+('Marcus Theatres', 7),
+('Marcus Theatres', 8);
 ```
 
 ## Configuration
